@@ -1,0 +1,64 @@
+# Customized scripts
+bin/Git
+bin/JReleaser
+
+# Gradle project-specific cache directory
+**/.gradle
+
+# IntelliJ Idea project-specific cache directory
+**/.idea
+
+# Gradle build output directory
+**/build
+
+# JReleaser
+jreleaser.yml
+**/out/jreleaser
+
+# 'temp' directories
+**/temp
+
+# Directories and files starting with ---
+**/---*
+
+# Directories and files starting with NOGIT_
+**/NOGIT_*
+
+
+############################
+## COMMON IGNORE PATTERNS ##
+############################
+
+## Apps Local Settings & Temp Files
+###################################
+
+# Chrome's debug logs for local HTML pages:
+debug.log
+
+# Links and URLs:
+*.lnk
+*.url
+
+## Linux
+########
+*~
+.directory
+.fuse_hidden*
+.nfs*
+.Trash-*
+
+## macOS
+########
+*.DS_Store
+._*
+.AppleDouble
+.LSOverride
+Icon
+
+## Windows
+##########
+Thumbs.db
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+.BIN/

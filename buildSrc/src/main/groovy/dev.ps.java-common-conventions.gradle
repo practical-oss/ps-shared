@@ -1,0 +1,51 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    // Only needed for sub_mods/ps-javascript-scripting
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.9.2'
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+var javaVersion = '17'
+
+java {
+/*
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+    sourceCompatibility = "17"
+    targetCompatibility = "17"
+ */
+    sourceCompatibility = javaVersion
+    targetCompatibility = javaVersion
+}
+
+test {
+    useJUnitPlatform()
+//    jvmArgs += "--enable-preview"
+}
+
+// version = '0.77.0'
+
+tasks.withType(JavaCompile) {
+    // options.compilerArgs += '-Xlint:preview'
+    // options.compilerArgs += '--enable-preview'
+    options.compilerArgs += '-Xlint:deprecation'
+    options.compilerArgs += '-Xlint:unchecked'
+
+    options.compilerArgs += '--release'
+    // options.compilerArgs += '17'
+    options.compilerArgs += javaVersion
+}
+
+/*
+tasks.withType(JavaExec) {
+    jvmArgs += '--enable-preview'
+}
+ */

@@ -1,0 +1,4 @@
+plugins {
+    id 'dev.ps.java-common-conventions'
+    id 'java-library'
+}

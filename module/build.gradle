@@ -1,0 +1,68 @@
+plugins {
+    id 'dev.ps.java-library-conventions'
+    // TODO update to latest version
+    id 'org.jreleaser' version '1.22.0'
+}
+
+version = '0.7.0'
+var javaVersion = '17'
+
+sourceSets {
+    main {
+        java {
+            srcDirs += [
+                '../sub-basics/src/main/java',
+                '../sub-gui/src/main/java',
+                '../sub-scripting-base/src/main/java',
+                '../sub-text/src/main/java'
+            ]
+
+            // doesn't work
+            // exclude '../../sub-basics/src/main/java/module-info.java'
+            //    '../sub-text/src/main/java/module-info.java'
+        }
+    }
+    test {
+        java {
+            srcDirs += [
+                '../sub-basics/src/test/java',
+                '../sub-gui/src/test/java',
+                '../sub-scripting-base/src/test/java',
+                '../sub-text/src/test/java'
+            ]
+
+            // doesn't work
+            // exclude '../../sub-basics/src/main/java/module-info.java'
+            //    '../sub-text/src/main/java/module-info.java'
+        }
+    }
+}
+
+String libName = "ps-shared"
+// String libName = project.name
+
+base {
+    archivesName = libName
+}
+
+javadoc {
+    options.links ( "https://docs.oracle.com/en/java/javase/$javaVersion/docs/api/" )
+    // TODO add link to pp-core
+}
+
+tasks.register ( 'javadocZip', Zip) {
+    group = 'Documentation'
+    description = 'Archives Javadoc into a zip file.'
+    from tasks.javadoc // Include the generated Javadoc files
+    archiveBaseName.set ( "${libName}-javadoc" )
+    // archiveVersion.set('1.0.0') // Optional: include a version
+    destinationDirectory.set ( layout.buildDirectory.dir ( 'archives' ) )
+}
+
+jreleaser {
+    dryrun = true
+    gitRootSearch = true
+    // basedir = '../'
+    // strict = false
+    configFile = 'jreleaser.yml'
+}

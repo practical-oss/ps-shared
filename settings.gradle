@@ -1,0 +1,8 @@
+rootProject.name = 'ps-shared'
+
+include (
+    'sub-basics',
+    'sub-gui',
+    'sub-scripting-base',
+    'sub-text',
+    'module' )
